@@ -1,0 +1,29 @@
+[package]
+name = "rustnt-cli"
+description = "The rustnt command-line tool"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "rustnt_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rustnt"
+path = "src/main.rs"
+
+[dependencies]
+rustnt-identity.workspace = true
+rustnt-memory.workspace = true
+rustnt-process.workspace = true
+rustnt-security.workspace = true
+rustnt-services.workspace = true
+rustnt-system.workspace = true
+rustnt-pkg.workspace = true
+
+[dev-dependencies]
+rustnt-testutil.workspace = true
+
+[lints]
+workspace = true

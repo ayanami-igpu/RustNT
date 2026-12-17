@@ -1,0 +1,18 @@
+# RustNT identity file.
+#
+# Values written as {UPPER_SNAKE_CASE} are unresolved placeholders. They are
+# never filled in automatically. Tools that would bake a value into a build
+# artifact (for example the package builder) refuse to run while the value
+# they need is still a placeholder.
+
+[os]
+name = "AyanamiOS (RustNT)"
+codename = "RustNT"
+developer_url = "https://github.com/ayanami-igpu"
+version = "0.0"
+
+[package]
+extension = "{PACKAGE_EXTENSION}"
+
+[project]
+root = "{PROJECT_ROOT}"

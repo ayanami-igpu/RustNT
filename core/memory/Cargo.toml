@@ -1,0 +1,9 @@
+[package]
+name = "rustnt-memory"
+description = "Memory statistics and pressure classification for RustNT"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

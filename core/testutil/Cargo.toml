@@ -1,0 +1,9 @@
+[package]
+name = "rustnt-testutil"
+description = "Test-only helpers shared by RustNT crates"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

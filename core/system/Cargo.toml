@@ -1,0 +1,12 @@
+[package]
+name = "rustnt-system"
+description = "System information, CPU statistics and logging for RustNT"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rustnt-memory.workspace = true
+
+[lints]
+workspace = true

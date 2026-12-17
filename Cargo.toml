@@ -1,0 +1,44 @@
+[workspace]
+resolver = "2"
+members = [
+    "core/config",
+    "core/identity",
+    "core/memory",
+    "core/process",
+    "core/security",
+    "core/services",
+    "core/system",
+    "core/testutil",
+    "core/cli",
+    "package-manager",
+]
+
+[workspace.package]
+# Cargo requires three-part versions. The OS version "0.0" is tracked in identity.toml.
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+rustnt-config = { path = "core/config" }
+rustnt-identity = { path = "core/identity" }
+rustnt-memory = { path = "core/memory" }
+rustnt-process = { path = "core/process" }
+rustnt-security = { path = "core/security" }
+rustnt-services = { path = "core/services" }
+rustnt-system = { path = "core/system" }
+rustnt-testutil = { path = "core/testutil" }
+rustnt-pkg = { path = "package-manager" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

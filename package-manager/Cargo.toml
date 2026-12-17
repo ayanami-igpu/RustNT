@@ -1,0 +1,16 @@
+[package]
+name = "rustnt-pkg"
+description = "Package versions, manifests, repository index, dependency resolver and installed database for RustNT"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rustnt-config.workspace = true
+rustnt-security.workspace = true
+
+[dev-dependencies]
+rustnt-testutil.workspace = true
+
+[lints]
+workspace = true
