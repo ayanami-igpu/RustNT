@@ -1,14 +1,138 @@
 Ayanami IGPU Custom License
-===========================
+Version 1.0, December 2026
 
-AyanamiOS (RustNT) is distributed under the Apache License, Version 2.0
-(see the file LICENSE) together with the Ayanami IGPU custom license terms.
+Copyright (c) 2026 Ayanami IGPU (https://github.com/ayanami-igpu)
 
-The text of the custom terms has not been provided yet:
+This license supplements the Apache License, Version 2.0 (the file LICENSE)
+for AyanamiOS (RustNT). Read both files together.
 
-{AYANAMI_CUSTOM_LICENSE_TERMS}
+1. Relationship to Apache-2.0
 
-Until the owner replaces the line above with the real terms, only the
-Apache License 2.0 text in LICENSE is in effect as written, and nothing in
-this file grants or restricts any right. Do not treat this placeholder as a
-license.
+1.1 All source code in this repository is licensed under the Apache License,
+    Version 2.0. Nothing in this document removes, narrows or conditions any
+    right that Apache-2.0 grants for source code.
+
+1.2 This document adds terms only for the Marks and the Assets defined below.
+    If a term here conflicts with Apache-2.0 for source code, Apache-2.0
+    controls.
+
+2. Definitions
+
+2.1 "Project" means AyanamiOS (RustNT), including its source code,
+    documentation, build scripts and release images.
+
+2.2 "Marks" means the names "AyanamiOS", "RustNT" and "Ayanami IGPU", and any
+    logo or wordmark that the Project publishes for them.
+
+2.3 "Assets" means the icons, icon sets, wallpapers, sounds, fonts created by
+    the Project, theme artwork, window decoration artwork and similar
+    non-code visual or audio material that the Project publishes and marks
+    as belonging to it, typically under the directories "assets/" and
+    "themes/". Theme definition files that contain only color values and
+    metrics are source code under section 1, not Assets.
+
+2.4 "Distribution" means any copy of the Project or of a work based on it
+    that is made available to a person other than its author, including
+    installation images, packages, containers and hosted downloads.
+
+3. Assets
+
+3.1 You may use, copy, modify and redistribute the Assets as part of a
+    Distribution of the Project or of a work based on the Project.
+
+3.2 You must keep the copyright notice and a reference to this license with
+    the Assets, and you must mark Assets you have modified as modified.
+
+3.3 You may not sell, license or distribute the Assets on their own, apart
+    from a Distribution of the Project or a work based on it, as a
+    standalone product.
+
+3.4 You may use the Assets for personal, educational and commercial work
+    that is a Distribution under section 3.1. Using an Asset inside your own
+    unrelated product is not covered; ask the Project for permission.
+
+4. Marks
+
+4.1 This license grants no right to use the Marks, except as stated below.
+
+4.2 You may use the Marks to state truthfully what a Distribution is based
+    on, for example "based on AyanamiOS (RustNT)" or "compatible with
+    AyanamiOS".
+
+4.3 You may keep the Marks unchanged in an unmodified Distribution of an
+    official Project release.
+
+4.4 A Distribution that changes the Project's code, Assets or default
+    configuration must not use the Marks as its own product name, logo or
+    primary branding and must not suggest that Ayanami IGPU made, approved or
+    supports it. Such a Distribution must carry a different product name.
+
+4.5 You may not register or use the Marks as a trademark, domain name,
+    account name or package name in a way likely to confuse people about the
+    source of a product.
+
+5. Attribution
+
+5.1 A Distribution must include the files LICENSE, LICENSE-AYANAMI and NOTICE
+    unchanged.
+
+5.2 A Distribution of a work based on the Project must state, in its
+    documentation or in an "About" screen, that it is based on AyanamiOS
+    (RustNT) by Ayanami IGPU and give the address
+    https://github.com/ayanami-igpu.
+
+6. Third-party components
+
+6.1 The Project builds on and works with software under other licenses,
+    including the Linux kernel, Debian packages, Wine, Proton, DXVK,
+    VKD3D-Proton, Mesa and others. Each keeps its own license. This license
+    does not relicense, replace or modify them.
+
+6.2 The Project does not include Microsoft Windows or any other Microsoft
+    software. If you use a Windows virtual machine with the Project, you are
+    responsible for holding a valid Windows license.
+
+6.3 A Distribution that includes third-party components must comply with
+    their licenses, including any obligation to offer corresponding source.
+
+7. Contributions
+
+7.1 Unless you state otherwise in writing, any contribution that you
+    intentionally submit to the Project is licensed under Apache-2.0 for
+    code (as described in section 5 of Apache-2.0) and under this license
+    for Assets.
+
+7.2 You confirm that you have the right to submit your contribution under
+    these terms.
+
+8. Termination
+
+8.1 If you violate section 3, 4 or 5 of this license, your rights under
+    those sections end. They are restored if you stop the violation and fix
+    it within 30 days after you learn of it, unless Ayanami IGPU has already
+    notified you of the same violation before.
+
+8.2 Ending your rights under this license does not affect your rights under
+    Apache-2.0 for source code.
+
+9. No warranty and limit of liability
+
+9.1 The Project, the Marks and the Assets are provided "AS IS", without
+    warranty of any kind, express or implied, including warranties of
+    merchantability, fitness for a particular purpose and non-infringement.
+
+9.2 To the extent permitted by law, Ayanami IGPU and its contributors are not
+    liable for any damages arising from the use of, or inability to use, the
+    Project, including loss of data and loss of profit.
+
+9.3 The Project is software that works with Wine, Proton and virtual
+    machines. It does not guarantee that any given Windows application runs.
+
+10. Versions
+
+10.1 Ayanami IGPU may publish later versions of this license. A later version
+     applies to releases published after it, and does not take away rights
+     you already have for releases published under an earlier version.
+
+10.2 If part of this license is found unenforceable, the rest stays in
+     effect.

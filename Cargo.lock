@@ -28,6 +28,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "rustnt-launcher"
+version = "0.0.0"
+dependencies = [
+ "rustnt-testutil",
+]
+
+[[package]]
 name = "rustnt-memory"
 version = "0.0.0"
 
@@ -51,6 +58,7 @@ dependencies = [
 name = "rustnt-security"
 version = "0.0.0"
 dependencies = [
+ "rustnt-config",
  "rustnt-testutil",
 ]
 
@@ -63,6 +71,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "rustnt-settings"
+version = "0.0.0"
+dependencies = [
+ "rustnt-config",
+ "rustnt-testutil",
+]
+
+[[package]]
+name = "rustnt-shell"
+version = "0.0.0"
+dependencies = [
+ "rustnt-launcher",
+ "rustnt-security",
+ "rustnt-settings",
+ "rustnt-wm",
+]
+
+[[package]]
 name = "rustnt-system"
 version = "0.0.0"
 dependencies = [
@@ -71,4 +97,16 @@ dependencies = [
 
 [[package]]
 name = "rustnt-testutil"
+version = "0.0.0"
+
+[[package]]
+name = "rustnt-theme"
+version = "0.0.0"
+dependencies = [
+ "rustnt-config",
+ "rustnt-testutil",
+]
+
+[[package]]
+name = "rustnt-wm"
 version = "0.0.0"

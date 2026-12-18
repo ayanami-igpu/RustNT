@@ -1,0 +1,11 @@
+AyanamiOS (RustNT)
+Copyright (c) 2026 Ayanami IGPU (https://github.com/ayanami-igpu)
+
+This product includes software developed by Ayanami IGPU.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE) together with
+the Ayanami IGPU Custom License, Version 1.0 (see LICENSE-AYANAMI).
+
+AyanamiOS runs on the Linux kernel and is based on Debian. Those projects,
+and the other third-party software named in LICENSE-AYANAMI, are licensed
+under their own terms.

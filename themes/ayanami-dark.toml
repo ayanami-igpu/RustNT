@@ -1,0 +1,25 @@
+# Ayanami Dark: the default dark theme.
+[theme]
+name = "ayanami-dark"
+mode = "dark"
+counterpart = "ayanami-light"
+
+[colors]
+accent = "#6cb4ff"
+background = "#12141d"
+surface = "#1b1e2b"
+surface_alt = "#252938"
+text = "#e9ebf5"
+text_muted = "#a0a5bd"
+border = "#343a50"
+danger = "#ff6b6b"
+success = "#4cc98a"
+warning = "#f0b44c"
+
+[metrics]
+corner_radius = 10
+font_size = 11
+animation_ms = 180
+
+[fonts]
+family = "Inter, Noto Sans, sans-serif"

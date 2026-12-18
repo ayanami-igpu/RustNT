@@ -11,6 +11,11 @@ members = [
     "core/testutil",
     "core/cli",
     "package-manager",
+    "desktop/theme",
+    "desktop/settings",
+    "desktop/window-manager",
+    "desktop/launcher",
+    "desktop/shell",
 ]
 
 [workspace.package]
@@ -29,6 +34,11 @@ rustnt-services = { path = "core/services" }
 rustnt-system = { path = "core/system" }
 rustnt-testutil = { path = "core/testutil" }
 rustnt-pkg = { path = "package-manager" }
+rustnt-theme = { path = "desktop/theme" }
+rustnt-settings = { path = "desktop/settings" }
+rustnt-wm = { path = "desktop/window-manager" }
+rustnt-launcher = { path = "desktop/launcher" }
+rustnt-shell = { path = "desktop/shell" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

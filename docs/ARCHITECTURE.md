@@ -27,7 +27,6 @@ decided yet:
 |---|---|---|
 | `{PACKAGE_EXTENSION}` | File extension of the native package format | `Identity::package_extension()` returns `UnresolvedPlaceholder`; package building must refuse to run |
 | `{PROJECT_ROOT}` | Name of the project root directory | Informational only; the repository root is used |
-| `{AYANAMI_CUSTOM_LICENSE_TERMS}` | Terms of the Ayanami IGPU custom license in `LICENSE-AYANAMI` | Apache-2.0 in `LICENSE` is in force; the custom terms are not yet defined |
 
 Crate versions are `0.0.0` because Cargo requires three components; the OS
 version `0.0` lives in `identity.toml`.

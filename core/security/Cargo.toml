@@ -1,9 +1,12 @@
 [package]
 name = "rustnt-security"
-description = "Checksums, permissions and sandbox profiles for RustNT"
+description = "Checksums, permissions, sandbox profiles, password hashing and accounts for RustNT"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
+
+[dependencies]
+rustnt-config.workspace = true
 
 [dev-dependencies]
 rustnt-testutil.workspace = true

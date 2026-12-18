@@ -1,0 +1,15 @@
+[package]
+name = "rustnt-shell"
+description = "Desktop shell models: taskbar, dock, start menu, notifications, quick settings, lock screen and login"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rustnt-launcher.workspace = true
+rustnt-security.workspace = true
+rustnt-settings.workspace = true
+rustnt-wm.workspace = true
+
+[lints]
+workspace = true

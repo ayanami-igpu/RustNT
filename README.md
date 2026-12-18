@@ -49,7 +49,7 @@ Phase 1 crates have no external dependencies, so they build offline.
 ## License and base distribution
 
 - License: Apache-2.0 (`LICENSE`) plus the Ayanami IGPU custom license
-  (`LICENSE-AYANAMI`, terms still to be supplied by the owner).
+  (`LICENSE-AYANAMI`, v1.0, with `NOTICE`).
 - Base distribution for the bootable image: Debian (decided; the image build
   is planned for Phase 7).
 

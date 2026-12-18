@@ -14,19 +14,28 @@
 
 Decided:
 
-- License: Apache-2.0 plus the Ayanami IGPU custom license (`LICENSE`,
-  `LICENSE-AYANAMI`).
+- License: Apache-2.0 plus the Ayanami IGPU Custom License v1.0 (`LICENSE`,
+  `LICENSE-AYANAMI`, `NOTICE`).
 - Base distribution: Debian.
 
 Still open:
 
 1. `{PACKAGE_EXTENSION}` — the native package file extension.
-2. The text of the Ayanami IGPU custom license (`{AYANAMI_CUSTOM_LICENSE_TERMS}`).
-3. Whether to allow external crates (serde, tokio, toml, rusqlite, smithay)
+2. Whether to allow external crates (serde, tokio, toml, rusqlite, smithay)
    once the build environment has registry access.
+
+## Phase 2 status
+
+Done and tested (logic layer, no pixels yet): themes with WCAG contrast
+validation, typed settings, window manager (snap zones, virtual desktops,
+overview layout), launcher (desktop entries, fuzzy search), accounts with
+PBKDF2 passwords, and shell models (taskbar, dock, start menu, notifications,
+quick settings, lock screen and login manager). See `docs/DESKTOP.md`.
+
+Not done: the compositor and renderer, file manager, settings UI, app store.
 
 ## Next step
 
-Phase 2 starts with two time-boxed spikes: compositor library choice
-(smithay vs wlroots) and UI toolkit choice (Iced vs egui vs GTK4), judged by
-startup time, idle memory and theming support.
+Two time-boxed spikes: compositor library choice (smithay vs wlroots) and UI
+toolkit choice (Iced vs egui vs GTK4), judged by startup time, idle memory and
+theming support.

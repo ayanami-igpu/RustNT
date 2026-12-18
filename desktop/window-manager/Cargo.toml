@@ -1,0 +1,9 @@
+[package]
+name = "rustnt-wm"
+description = "Window management model: geometry, snap layouts, virtual desktops and overview layout"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

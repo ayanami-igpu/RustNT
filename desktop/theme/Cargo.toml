@@ -1,0 +1,15 @@
+[package]
+name = "rustnt-theme"
+description = "Colors, themes and light/dark mode handling for the RustNT desktop"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rustnt-config.workspace = true
+
+[dev-dependencies]
+rustnt-testutil.workspace = true
+
+[lints]
+workspace = true
