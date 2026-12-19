@@ -21,6 +21,14 @@ name = "rustnt-config"
 version = "0.0.0"
 
 [[package]]
+name = "rustnt-files"
+version = "0.0.0"
+dependencies = [
+ "rustnt-memory",
+ "rustnt-testutil",
+]
+
+[[package]]
 name = "rustnt-identity"
 version = "0.0.0"
 dependencies = [
@@ -37,6 +45,15 @@ dependencies = [
 [[package]]
 name = "rustnt-memory"
 version = "0.0.0"
+
+[[package]]
+name = "rustnt-monitor"
+version = "0.0.0"
+dependencies = [
+ "rustnt-memory",
+ "rustnt-process",
+ "rustnt-system",
+]
 
 [[package]]
 name = "rustnt-pkg"
@@ -94,6 +111,10 @@ version = "0.0.0"
 dependencies = [
  "rustnt-memory",
 ]
+
+[[package]]
+name = "rustnt-terminal"
+version = "0.0.0"
 
 [[package]]
 name = "rustnt-testutil"

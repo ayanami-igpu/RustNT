@@ -2,7 +2,7 @@
 
 - **Codename:** RustNT
 - **Developer:** https://github.com/ayanami-igpu
-- **Version:** 0.0 (Phase 1: Foundation)
+- **Version:** 0.0 (Phase 3 in progress)
 
 AyanamiOS is a Linux-based operating system distribution with a custom
 desktop environment and system services written in Rust. It uses the **Linux
@@ -12,7 +12,7 @@ Termux.
 
 ## Current status
 
-Phase 1 (Foundation) only. Nothing in this repository boots yet. What exists:
+Phases 1 to 3 exist as tested logic libraries. Nothing in this repository boots or draws a window yet. What exists:
 
 | Crate | Path | Purpose |
 |---|---|---|
@@ -26,9 +26,17 @@ Phase 1 (Foundation) only. Nothing in this repository boots yet. What exists:
 | `rustnt-pkg` | `package-manager` | Versions, manifests, repository index, resolver, installed DB |
 | `rustnt-cli` | `core/cli` | The `rustnt` command-line tool |
 | `rustnt-testutil` | `core/testutil` | Test-only helpers |
+| `rustnt-theme` | `desktop/theme` | Light/dark themes, WCAG contrast validation |
+| `rustnt-settings` | `desktop/settings` | Typed settings schema and storage |
+| `rustnt-wm` | `desktop/window-manager` | Windows, snap zones, virtual desktops, overview |
+| `rustnt-launcher` | `desktop/launcher` | `.desktop` parsing, categories, fuzzy search |
+| `rustnt-shell` | `desktop/shell` | Taskbar, dock, start menu, notifications, quick settings, lock screen |
+| `rustnt-files` | `apps/file-manager` | Listing, copy/move, trash, search |
+| `rustnt-monitor` | `apps/system-monitor` | CPU, memory and process sampling |
+| `rustnt-terminal` | `apps/terminal` | VT parser and screen buffer |
 
-The desktop environment, window manager, applications, compatibility layers
-and installer are planned for later phases. See [docs/ROADMAP.md](docs/ROADMAP.md).
+Rendering, the compositor, the app store, compatibility layers and the
+installer are planned for later phases. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Placeholders
 
@@ -44,7 +52,7 @@ cargo test --workspace
 cargo run -p rustnt-cli -- identity
 ```
 
-Phase 1 crates have no external dependencies, so they build offline.
+These crates have no external dependencies, so they build offline.
 
 ## License and base distribution
 

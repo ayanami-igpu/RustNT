@@ -1,0 +1,9 @@
+[package]
+name = "rustnt-terminal"
+description = "Terminal emulator core for RustNT: VT parser and screen buffer"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

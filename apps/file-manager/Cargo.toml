@@ -1,0 +1,15 @@
+[package]
+name = "rustnt-files"
+description = "File manager engine for RustNT: listing, copy, move, trash and search"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rustnt-memory.workspace = true
+
+[dev-dependencies]
+rustnt-testutil.workspace = true
+
+[lints]
+workspace = true
