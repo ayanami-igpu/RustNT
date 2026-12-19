@@ -101,6 +101,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "rustnt-render"
+version = "0.0.0"
+dependencies = [
+ "rustnt-files",
+ "rustnt-memory",
+ "rustnt-monitor",
+ "rustnt-settings",
+ "rustnt-shell",
+ "rustnt-terminal",
+ "rustnt-testutil",
+ "rustnt-theme",
+ "rustnt-wm",
+]
+
+[[package]]
 name = "rustnt-security"
 version = "0.0.0"
 dependencies = [

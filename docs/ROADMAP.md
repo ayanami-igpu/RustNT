@@ -3,7 +3,7 @@
 | Phase | Scope | Status |
 |---|---|---|
 | 1. Foundation | Architecture, workspace, config, identity, memory, process, system, security primitives, services, package manager core, CLI | Done: builds, `clippy -D warnings` and `fmt --check` clean, 116 tests passing (unit + CLI integration) |
-| 2. Desktop environment | Compositor/window manager spike, shell, taskbar, dock, launcher, settings, notifications, lock screen, virtual desktops | Logic layer done and tested; compositor and rendering not started |
+| 2. Desktop environment | Compositor/window manager spike, shell, taskbar, dock, launcher, settings, notifications, lock screen, virtual desktops | Logic layer done and tested; software renderer produces desktop frames (`docs/RENDERING.md`); compositor (display, input) not started |
 | 3. Native applications | File manager, terminal, system monitor, app store; package archive format and install transactions | Engines for file manager, system monitor and terminal done and tested (no UI, no PTY); app store and package archive format not started |
 | 4. Compatibility | Windows layer (Wine/Proton/DXVK/VKD3D, prefixes, dependency manager, compatibility DB, VM fallback); Android Termux modes | Planning and command-building layer done and tested (`compat/`); executing Wine, downloads, VM manager and sandbox wrapping not started |
 | 5. Performance | Benchmarks, profiling, memory and rendering optimization | Benchmark harness with baselines done (`perf/`, `docs/PERFORMANCE.md`); profiling and rendering optimization wait for a renderer |

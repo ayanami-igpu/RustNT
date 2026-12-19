@@ -36,9 +36,12 @@ Phases 1 to 7 exist as tested logic libraries. Nothing in this repository boots 
 | `rustnt-terminal` | `apps/terminal` | VT parser and screen buffer |
 | `rustnt-compat` | `compat` | Wine/Proton planning, prefixes, compatibility DB, Termux setup |
 | `rustnt-bench` | `perf` | Benchmark harness with baseline comparison |
+| `rustnt-render` | `render` | Software renderer and PNG desktop preview |
 | `rustnt-installer` | `installer` | Disk layout, system settings and install plans (no disk access) |
 
-Rendering, the compositor, the app store and a bootable image are not done yet. See [docs/ROADMAP.md](docs/ROADMAP.md).
+The compositor (input, display output), the app store and a bootable image are not done yet. `docs/RENDERING.md` explains the software renderer and shows how to produce a desktop screenshot.
+
+![AyanamiOS desktop preview (dark)](docs/screenshots/desktop-dark.png) See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Placeholders
 

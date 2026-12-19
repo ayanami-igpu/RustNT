@@ -1,0 +1,22 @@
+[package]
+name = "rustnt-render"
+description = "Software renderer for the RustNT desktop: canvas, bitmap font, PNG output and scene drawing"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rustnt-files.workspace = true
+rustnt-memory.workspace = true
+rustnt-monitor.workspace = true
+rustnt-settings.workspace = true
+rustnt-shell.workspace = true
+rustnt-terminal.workspace = true
+rustnt-theme.workspace = true
+rustnt-wm.workspace = true
+
+[dev-dependencies]
+rustnt-testutil.workspace = true
+
+[lints]
+workspace = true
