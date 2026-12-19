@@ -8,10 +8,12 @@
 //!
 //! - [`font`]: 5x7 bitmap font (capitals, digits, punctuation)
 //! - [`canvas`]: pixels, rectangles, rounded corners, gradients, shadows, text
+//! - [`icons`]: vector-style application icons drawn from shapes
 //! - [`png`]: PNG encoder
 //! - [`scene`]: the desktop scene
 
 pub mod canvas;
 pub mod font;
+pub mod icons;
 pub mod png;
 pub mod scene;

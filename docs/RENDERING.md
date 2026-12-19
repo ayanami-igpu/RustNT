@@ -16,6 +16,16 @@ The preview shows live data: a real folder listing (file manager engine), real
 CPU and memory figures (system monitor engine) and a colored terminal session
 through the terminal emulator core. Screenshots: `docs/screenshots/`.
 
+## Icons
+
+Application icons (`render/src/icons.rs`) are drawn from shapes: lines, rings
+and rounded rectangles. Pictograms exist for files, terminal, system monitor,
+settings, app store and browser, chosen from the last part of the application
+id; other apps get a letter tile. They are original drawings, not copies of
+anyone's logos, so there are no trademark or license questions. Third-party
+brand logos (for example a specific browser) should only be added from the
+vendor's official brand assets and with their usage rules.
+
 ## What this is and is not
 
 - It is a real renderer that produces real frames, tested with pixel checks.

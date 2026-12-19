@@ -142,6 +142,87 @@ impl Canvas {
         }
     }
 
+    /// Draws an anti-aliased line segment with round ends.
+    pub fn stroke_line(&mut self, x0: f32, y0: f32, x1: f32, y1: f32, width: f32, color: Color) {
+        let half = width / 2.0;
+        self.stroke_shape(
+            x0.min(x1) - half,
+            y0.min(y1) - half,
+            x0.max(x1) + half,
+            y0.max(y1) + half,
+            width,
+            color,
+            |px, py| {
+                let (dx, dy) = (x1 - x0, y1 - y0);
+                let length_sq = dx * dx + dy * dy;
+                let t = if length_sq == 0.0 {
+                    0.0
+                } else {
+                    (((px - x0) * dx + (py - y0) * dy) / length_sq).clamp(0.0, 1.0)
+                };
+                ((px - (x0 + t * dx)).powi(2) + (py - (y0 + t * dy)).powi(2)).sqrt()
+            },
+        );
+    }
+
+    /// Draws an anti-aliased circular ring.
+    pub fn stroke_circle(&mut self, cx: f32, cy: f32, radius: f32, width: f32, color: Color) {
+        self.stroke_ellipse(cx, cy, radius, radius, width, color);
+    }
+
+    /// Draws an anti-aliased elliptical ring (the distance is approximate for
+    /// strongly eccentric ellipses, which is fine for icons).
+    pub fn stroke_ellipse(&mut self, cx: f32, cy: f32, rx: f32, ry: f32, width: f32, color: Color) {
+        let half = width / 2.0;
+        let scale = rx.min(ry);
+        self.stroke_shape(
+            cx - rx - half,
+            cy - ry - half,
+            cx + rx + half,
+            cy + ry + half,
+            width,
+            color,
+            |px, py| {
+                let normalized = (((px - cx) / rx).powi(2) + ((py - cy) / ry).powi(2)).sqrt();
+                ((normalized - 1.0) * scale).abs()
+            },
+        );
+    }
+
+    /// Shared loop of the stroke primitives: `distance` gives the distance of a
+    /// pixel center from the ideal curve; coverage falls off over one pixel.
+    #[allow(clippy::too_many_arguments)]
+    fn stroke_shape(
+        &mut self,
+        left: f32,
+        top: f32,
+        right: f32,
+        bottom: f32,
+        width: f32,
+        color: Color,
+        distance: impl Fn(f32, f32) -> f32,
+    ) {
+        let half = width / 2.0;
+        let (x0, y0) = (
+            (left.floor() as i32).saturating_sub(1),
+            (top.floor() as i32).saturating_sub(1),
+        );
+        let (x1, y1) = (
+            (right.ceil() as i32).saturating_add(1),
+            (bottom.ceil() as i32).saturating_add(1),
+        );
+        for py in y0.max(0)..y1.min(self.height as i32) {
+            for px in x0.max(0)..x1.min(self.width as i32) {
+                let d = distance(px as f32 + 0.5, py as f32 + 0.5);
+                let coverage = (half + 0.5 - d).clamp(0.0, 1.0);
+                if coverage > 0.0 {
+                    let alpha = (f32::from(color.a) * coverage).round() as u8;
+                    self.blend_pixel(px, py, Color::rgba(color.r, color.g, color.b, alpha));
+                }
+            }
+        }
+    }
+
     /// Fills a circle.
     pub fn fill_circle(&mut self, cx: i32, cy: i32, radius: u32, color: Color) {
         let d = radius * 2;

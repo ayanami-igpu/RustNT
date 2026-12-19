@@ -12,6 +12,7 @@ use rustnt_wm::{Rect, Window, WindowManager};
 
 use crate::canvas::{mix, Canvas};
 use crate::font;
+use crate::icons;
 
 /// Draws the inside of a window. Arguments: the window, the canvas, the
 /// content rectangle (below the title bar) and the theme.
@@ -213,17 +214,30 @@ fn draw_window(canvas: &mut Canvas, view: &DesktopView<'_>, window: &Window, foc
 }
 
 fn draw_icon(canvas: &mut Canvas, x: i32, y: i32, size: u32, app_id: &str, view: &DesktopView<'_>) {
-    let color = app_color(app_id, view.theme);
+    let base = app_color(app_id, view.theme);
     let radius = (size / 4).min(view.theme.corner_radius + 4);
-    canvas.fill_rounded_rect(x, y, size, size, radius, color);
-    let scale = (size / 14).max(1);
-    canvas.draw_text_centered(
-        x + size as i32 / 2,
-        y + size as i32 / 2,
-        &app_initial(app_id),
-        scale,
-        on_color(color),
+    canvas.fill_rounded_rect(x, y, size, size, radius, base);
+    canvas.fill_rect(
+        x,
+        y + (size / 4) as i32,
+        size,
+        size / 4 + 1,
+        Color::rgba(255, 255, 255, 0),
     );
+    let ink = Color::rgb(255, 255, 255);
+    match icons::icon_kind(app_id) {
+        Some(kind) => icons::draw_icon(canvas, x, y, size, kind, ink),
+        None => {
+            let scale = (size / 14).max(1);
+            canvas.draw_text_centered(
+                x + size as i32 / 2,
+                y + size as i32 / 2,
+                &app_initial(app_id),
+                scale,
+                ink,
+            );
+        }
+    }
 }
 
 fn draw_taskbar(canvas: &mut Canvas, view: &DesktopView<'_>, bar: &Rect) {
