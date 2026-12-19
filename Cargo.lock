@@ -3,6 +3,20 @@
 version = 4
 
 [[package]]
+name = "rustnt-bench"
+version = "0.0.0"
+dependencies = [
+ "rustnt-config",
+ "rustnt-launcher",
+ "rustnt-process",
+ "rustnt-shell",
+ "rustnt-terminal",
+ "rustnt-testutil",
+ "rustnt-theme",
+ "rustnt-wm",
+]
+
+[[package]]
 name = "rustnt-cli"
 version = "0.0.0"
 dependencies = [

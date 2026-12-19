@@ -20,6 +20,7 @@ members = [
     "apps/system-monitor",
     "apps/terminal",
     "compat",
+    "perf",
 ]
 
 [workspace.package]
@@ -46,6 +47,7 @@ rustnt-files = { path = "apps/file-manager" }
 rustnt-monitor = { path = "apps/system-monitor" }
 rustnt-terminal = { path = "apps/terminal" }
 rustnt-compat = { path = "compat" }
+rustnt-bench = { path = "perf" }
 rustnt-shell = { path = "desktop/shell" }
 
 [workspace.lints.rust]

@@ -1,0 +1,21 @@
+[package]
+name = "rustnt-bench"
+description = "Benchmark harness and regression checks for RustNT"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rustnt-config.workspace = true
+rustnt-launcher.workspace = true
+rustnt-process.workspace = true
+rustnt-shell.workspace = true
+rustnt-terminal.workspace = true
+rustnt-theme.workspace = true
+rustnt-wm.workspace = true
+
+[dev-dependencies]
+rustnt-testutil.workspace = true
+
+[lints]
+workspace = true

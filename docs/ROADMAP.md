@@ -6,7 +6,7 @@
 | 2. Desktop environment | Compositor/window manager spike, shell, taskbar, dock, launcher, settings, notifications, lock screen, virtual desktops | Logic layer done and tested; compositor and rendering not started |
 | 3. Native applications | File manager, terminal, system monitor, app store; package archive format and install transactions | Engines for file manager, system monitor and terminal done and tested (no UI, no PTY); app store and package archive format not started |
 | 4. Compatibility | Windows layer (Wine/Proton/DXVK/VKD3D, prefixes, dependency manager, compatibility DB, VM fallback); Android Termux modes | Planning and command-building layer done and tested (`compat/`); executing Wine, downloads, VM manager and sandbox wrapping not started |
-| 5. Performance | Benchmarks, profiling, memory and rendering optimization | Not started |
+| 5. Performance | Benchmarks, profiling, memory and rendering optimization | Benchmark harness with baselines done (`perf/`, `docs/PERFORMANCE.md`); profiling and rendering optimization wait for a renderer |
 | 6. Security and stability | Signatures, sandbox enforcement, accounts, networking, crash reporting | Not started |
 | 7. Distribution | Base distro decision, installer, bootable ISO, Android installer, release docs | Not started |
 
