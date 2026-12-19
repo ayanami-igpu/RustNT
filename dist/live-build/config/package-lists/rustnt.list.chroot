@@ -1,0 +1,17 @@
+# Base tools for the live image. Desktop packages are added when the
+# compositor and UI toolkit are decided (see docs/ROADMAP.md).
+live-boot
+live-config
+systemd-sysv
+linux-image-amd64
+grub-efi-amd64
+grub-pc
+debootstrap
+parted
+dosfstools
+e2fsprogs
+btrfs-progs
+network-manager
+wine64
+bubblewrap
+nftables

@@ -8,7 +8,7 @@
 | 4. Compatibility | Windows layer (Wine/Proton/DXVK/VKD3D, prefixes, dependency manager, compatibility DB, VM fallback); Android Termux modes | Planning and command-building layer done and tested (`compat/`); executing Wine, downloads, VM manager and sandbox wrapping not started |
 | 5. Performance | Benchmarks, profiling, memory and rendering optimization | Benchmark harness with baselines done (`perf/`, `docs/PERFORMANCE.md`); profiling and rendering optimization wait for a renderer |
 | 6. Security and stability | Signatures, sandbox enforcement, accounts, networking, crash reporting | Ed25519 verification and keyring, SHA-512, firewall ruleset generation, crash reports done and tested (`docs/SECURITY.md`); package-manager integration and sandbox execution not done |
-| 7. Distribution | Base distro decision, installer, bootable ISO, Android installer, release docs | Not started |
+| 7. Distribution | Base distro decision, installer, bootable ISO, Android installer, release docs | Base distro decided (Debian). Installer planning crate, live-build config and release docs written; no ISO built or booted yet (`docs/RELEASING.md`) |
 
 ## Decisions needed from the project owner
 
