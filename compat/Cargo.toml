@@ -1,0 +1,15 @@
+[package]
+name = "rustnt-compat"
+description = "Compatibility layers for RustNT: Windows (Wine/Proton) planning and Android (Termux) setup"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rustnt-config.workspace = true
+
+[dev-dependencies]
+rustnt-testutil.workspace = true
+
+[lints]
+workspace = true

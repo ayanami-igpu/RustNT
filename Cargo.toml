@@ -19,6 +19,7 @@ members = [
     "apps/file-manager",
     "apps/system-monitor",
     "apps/terminal",
+    "compat",
 ]
 
 [workspace.package]
@@ -44,6 +45,7 @@ rustnt-launcher = { path = "desktop/launcher" }
 rustnt-files = { path = "apps/file-manager" }
 rustnt-monitor = { path = "apps/system-monitor" }
 rustnt-terminal = { path = "apps/terminal" }
+rustnt-compat = { path = "compat" }
 rustnt-shell = { path = "desktop/shell" }
 
 [workspace.lints.rust]

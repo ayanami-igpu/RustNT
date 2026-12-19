@@ -17,6 +17,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "rustnt-compat"
+version = "0.0.0"
+dependencies = [
+ "rustnt-config",
+ "rustnt-testutil",
+]
+
+[[package]]
 name = "rustnt-config"
 version = "0.0.0"
 

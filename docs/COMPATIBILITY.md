@@ -19,7 +19,10 @@ AyanamiOS orchestrates existing projects; it does not reimplement Windows.
 | Runtime dependencies (vcrun, fonts, .NET) | Winetricks verbs, with caching and checksums |
 | .NET Framework apps | Wine Mono or Microsoft runtime via Winetricks; per-app |
 
-Planned crate `compatibility/windows` (Phase 4):
+Crate `rustnt-compat` (`compat/`, Phase 4) implements the planning and
+command-building parts below. It prepares and describes launches; it does not
+ship Wine, and no compatibility ratings are shipped yet (the database starts
+empty and is filled from real tests):
 
 - **Runner discovery**: system Wine, bundled Wine, Proton builds.
 - **Prefix manager**: one isolated prefix per application under the user data
@@ -84,3 +87,24 @@ bootloader.
 Booting AyanamiOS as the native operating system of an Android device needs
 an unlocked bootloader and a device-specific kernel and drivers. That is
 outside this project's scope.
+
+## Implementation status (Phase 4)
+
+Done and tested in `compat/` (no external dependencies, nothing executes Wine):
+
+- `pe`: reads machine type, subsystem and DLL flag from a PE header.
+- `prefix`: prefix store with metadata, name validation, launch environment
+  (`WINEPREFIX`, `WINEARCH`, `WINEESYNC`, DXVK/VKD3D DLL overrides). Removing a
+  prefix only works on directories that carry the store's metadata file.
+- `runner`: finds `wine64`/`wine` in `PATH`, parses `wine --version`, builds
+  Wine and Proton launch commands and validated winetricks commands.
+- `compatdb`: database format and lookup by executable name.
+- `advisor`: Wine, Proton or VM decision; unknown programs get a "may not
+  work" warning, known-bad programs go to a VM, and the answer is
+  "unsupported" when nothing suitable is installed.
+- `termux`: Termux detection, architecture mapping, Mode A and Mode B setup
+  plans and quoted scripts, X11 launcher script for Mode B.
+
+Not done: running the commands, downloading Wine/Proton/DXVK, the QEMU/KVM VM
+manager, the sandbox wrapper around launches, and the ARM emulation layer
+(FEX/Box64). These need external programs and real hardware tests.
