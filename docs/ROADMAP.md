@@ -7,7 +7,7 @@
 | 3. Native applications | File manager, terminal, system monitor, app store; package archive format and install transactions | Engines for file manager, system monitor and terminal done and tested (no UI, no PTY); app store and package archive format not started |
 | 4. Compatibility | Windows layer (Wine/Proton/DXVK/VKD3D, prefixes, dependency manager, compatibility DB, VM fallback); Android Termux modes | Planning and command-building layer done and tested (`compat/`); executing Wine, downloads, VM manager and sandbox wrapping not started |
 | 5. Performance | Benchmarks, profiling, memory and rendering optimization | Benchmark harness with baselines done (`perf/`, `docs/PERFORMANCE.md`); profiling and rendering optimization wait for a renderer |
-| 6. Security and stability | Signatures, sandbox enforcement, accounts, networking, crash reporting | Not started |
+| 6. Security and stability | Signatures, sandbox enforcement, accounts, networking, crash reporting | Ed25519 verification and keyring, SHA-512, firewall ruleset generation, crash reports done and tested (`docs/SECURITY.md`); package-manager integration and sandbox execution not done |
 | 7. Distribution | Base distro decision, installer, bootable ISO, Android installer, release docs | Not started |
 
 ## Decisions needed from the project owner

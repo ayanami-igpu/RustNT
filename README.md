@@ -2,7 +2,7 @@
 
 - **Codename:** RustNT
 - **Developer:** https://github.com/ayanami-igpu
-- **Version:** 0.0 (Phase 5 in progress)
+- **Version:** 0.0 (Phase 6 in progress)
 
 AyanamiOS is a Linux-based operating system distribution with a custom
 desktop environment and system services written in Rust. It uses the **Linux
@@ -12,7 +12,7 @@ Termux.
 
 ## Current status
 
-Phases 1 to 5 exist as tested logic libraries. Nothing in this repository boots or draws a window yet. What exists:
+Phases 1 to 6 exist as tested logic libraries. Nothing in this repository boots or draws a window yet. What exists:
 
 | Crate | Path | Purpose |
 |---|---|---|
@@ -21,7 +21,7 @@ Phases 1 to 5 exist as tested logic libraries. Nothing in this repository boots 
 | `rustnt-memory` | `core/memory` | `/proc/meminfo` parsing, memory pressure policy |
 | `rustnt-process` | `core/process` | `/proc` process listing |
 | `rustnt-system` | `core/system` | System info, CPU times, logging |
-| `rustnt-security` | `core/security` | SHA-256, permissions, bubblewrap sandbox profiles |
+| `rustnt-security` | `core/security` | Hashes, Ed25519 verification, keyring, permissions, sandbox profiles, passwords, firewall, crash reports |
 | `rustnt-services` | `core/services` | Service definitions, start ordering, supervisor |
 | `rustnt-pkg` | `package-manager` | Versions, manifests, repository index, resolver, installed DB |
 | `rustnt-cli` | `core/cli` | The `rustnt` command-line tool |
