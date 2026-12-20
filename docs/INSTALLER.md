@@ -53,3 +53,10 @@ sources only when a choice needs them.
   the keyboard layout to `/etc/default/keyboard`.
 - There is no graphical wizard yet; `wizard.rs` is the page state machine a GUI
   would drive.
+
+## Graphical preview
+
+`rustnt-install-preview` renders all eight wizard pages to PNG with the
+software renderer, from the same `Wizard` state (see `docs/screenshots/installer-*.png`).
+It is a picture of the graphical wizard, not an interactive one: there is no
+window system or input handling yet.

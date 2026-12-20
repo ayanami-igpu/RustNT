@@ -62,6 +62,8 @@ name = "rustnt-installer"
 version = "0.0.0"
 dependencies = [
  "rustnt-compat",
+ "rustnt-render",
+ "rustnt-theme",
 ]
 
 [[package]]
