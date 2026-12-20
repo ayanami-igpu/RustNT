@@ -202,6 +202,12 @@ mod tests {
     #[cfg(target_os = "linux")]
     #[test]
     fn collects_real_system_info() {
+        if std::fs::read_to_string("/proc/stat").is_err() {
+            eprintln!(
+                "skipped: /proc/stat is not readable here (restricted, for example on Android)"
+            );
+            return;
+        }
         let info = SystemInfo::collect().expect("collect on linux");
         assert!(info.cpu_count >= 1);
         assert!(info.memory.total_bytes > 0);

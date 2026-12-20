@@ -352,6 +352,12 @@ mod tests {
 
     #[test]
     fn sampling_the_real_system_works() {
+        if std::fs::read_to_string("/proc/stat").is_err() {
+            eprintln!(
+                "skipped: /proc/stat is not readable here (restricted, for example on Android)"
+            );
+            return;
+        }
         let mut sampler = Sampler::new();
         let first = sampler.sample().expect("first sample");
         assert!(first.memory.total_bytes > 0);

@@ -4,4 +4,4 @@
 set -eu
 cd "$(dirname "$0")/.."
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$HOME/.cache/rustnt-target}"
-exec cargo test --workspace "$@"
+exec cargo test --workspace --no-fail-fast "$@"
