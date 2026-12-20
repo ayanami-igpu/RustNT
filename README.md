@@ -72,3 +72,7 @@ These crates have no external dependencies, so they build offline.
 - [Roadmap](docs/ROADMAP.md)
 - [Windows and Android compatibility](docs/COMPATIBILITY.md)
 - [Development guide](docs/DEVELOPMENT.md)
+
+## Installer
+
+A next-next-next setup wizard with kernel, Firefox, Chrome, Wine and driver choices: see [docs/INSTALLER.md](docs/INSTALLER.md).

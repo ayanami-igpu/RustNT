@@ -6,11 +6,15 @@
 //!
 //! - [`disk`]: partition layout, `sfdisk` script, `fstab`
 //! - [`config`]: validated system settings
+//! - [`software`]: kernel, browsers, Wine and drivers the user can choose
 //! - [`plan`]: the ordered commands that install a Debian-based system
 
 pub mod config;
 pub mod disk;
+pub mod hardware;
 pub mod plan;
+pub mod software;
+pub mod wizard;
 
 use std::fmt;
 

@@ -8,6 +8,7 @@ use rustnt_compat::shellquote;
 
 use crate::config::SystemConfig;
 use crate::disk::{DiskPlan, Firmware, Role};
+use crate::software::{self, SoftwareSelection};
 use crate::InstallError;
 
 /// Where the target system is mounted during installation.
@@ -27,7 +28,7 @@ pub struct Step {
     pub destructive: bool,
 }
 
-fn step(description: &str, destructive: bool, words: &[&str]) -> Step {
+pub(crate) fn step(description: &str, destructive: bool, words: &[&str]) -> Step {
     Step {
         description: description.to_string(),
         command: words.iter().map(|w| (*w).to_string()).collect(),
@@ -35,7 +36,7 @@ fn step(description: &str, destructive: bool, words: &[&str]) -> Step {
     }
 }
 
-fn in_target(description: &str, words: &[&str]) -> Step {
+pub(crate) fn in_target(description: &str, words: &[&str]) -> Step {
     let mut command = vec!["chroot".to_string(), TARGET.to_string()];
     command.extend(words.iter().map(|w| (*w).to_string()));
     Step {
@@ -54,6 +55,7 @@ fn in_target(description: &str, words: &[&str]) -> Step {
 pub fn build_steps(
     disk: &DiskPlan,
     config: &SystemConfig,
+    software: &SoftwareSelection,
     mirror: &str,
 ) -> Result<Vec<Step>, InstallError> {
     config.validate()?;
@@ -138,13 +140,13 @@ pub fn build_steps(
             ],
         ));
     }
-    let package_list = match disk.firmware {
-        Firmware::Uefi => "linux-image-amd64 grub-efi-amd64 efibootmgr",
-        Firmware::Bios => "linux-image-amd64 grub-pc",
+    steps.extend(software::apt_setup_steps(software, mirror));
+    let bootloader: &[&str] = match disk.firmware {
+        Firmware::Uefi => &["grub-efi-amd64", "efibootmgr"],
+        Firmware::Bios => &["grub-pc"],
     };
-    let mut install = vec!["apt-get", "install", "-y"];
-    install.extend(package_list.split(' '));
-    steps.push(in_target("Install the kernel and boot loader", &install));
+    steps.extend(software::kernel_steps(software, bootloader));
+    steps.extend(software::software_steps(software));
     steps.push(step(
         "Set the host name",
         false,
@@ -261,7 +263,13 @@ mod tests {
             RootFs::Ext4,
         )
         .expect("disk");
-        let steps = build_steps(&disk, &config(), "https://deb.debian.org/debian").expect("steps");
+        let steps = build_steps(
+            &disk,
+            &config(),
+            &SoftwareSelection::default(),
+            "https://deb.debian.org/debian",
+        )
+        .expect("steps");
         let commands = lines(&steps);
         assert_eq!(commands[0], "sfdisk --no-reread /dev/nvme0n1");
         assert!(commands.contains(&"mkfs.vfat -F 32 /dev/nvme0n1p1".to_string()));
@@ -286,8 +294,15 @@ mod tests {
     fn bios_btrfs_plan_differs() {
         let disk =
             DiskPlan::new("/dev/sda", 50 * GIB, Firmware::Bios, None, RootFs::Btrfs).expect("disk");
-        let commands =
-            lines(&build_steps(&disk, &config(), "https://deb.debian.org/debian").expect("steps"));
+        let commands = lines(
+            &build_steps(
+                &disk,
+                &config(),
+                &SoftwareSelection::default(),
+                "https://deb.debian.org/debian",
+            )
+            .expect("steps"),
+        );
         assert!(commands.contains(&"mkfs.btrfs -f /dev/sda2".to_string()));
         assert!(commands
             .iter()
@@ -301,7 +316,13 @@ mod tests {
     fn only_formatting_steps_are_destructive_and_order_is_safe() {
         let disk =
             DiskPlan::new("/dev/sda", 50 * GIB, Firmware::Uefi, None, RootFs::Ext4).expect("disk");
-        let steps = build_steps(&disk, &config(), "https://deb.debian.org/debian").expect("steps");
+        let steps = build_steps(
+            &disk,
+            &config(),
+            &SoftwareSelection::default(),
+            "https://deb.debian.org/debian",
+        )
+        .expect("steps");
         let destructive: Vec<&str> = steps
             .iter()
             .filter(|s| s.destructive)
@@ -326,9 +347,18 @@ mod tests {
             DiskPlan::new("/dev/sda", 50 * GIB, Firmware::Uefi, None, RootFs::Ext4).expect("disk");
         let mut bad = config();
         bad.username = "root".into();
-        assert!(build_steps(&disk, &bad, "https://deb.debian.org/debian").is_err());
+        assert!(build_steps(
+            &disk,
+            &bad,
+            &SoftwareSelection::default(),
+            "https://deb.debian.org/debian"
+        )
+        .is_err());
         for mirror in ["ftp://x", "https://a b", "deb.debian.org", "https://x\n"] {
-            assert!(build_steps(&disk, &config(), mirror).is_err(), "{mirror:?}");
+            assert!(
+                build_steps(&disk, &config(), &SoftwareSelection::default(), mirror).is_err(),
+                "{mirror:?}"
+            );
         }
     }
 
@@ -336,7 +366,13 @@ mod tests {
     fn script_marks_destructive_steps_and_quotes_words() {
         let disk =
             DiskPlan::new("/dev/sda", 50 * GIB, Firmware::Uefi, None, RootFs::Ext4).expect("disk");
-        let steps = build_steps(&disk, &config(), "https://deb.debian.org/debian").expect("steps");
+        let steps = build_steps(
+            &disk,
+            &config(),
+            &SoftwareSelection::default(),
+            "https://deb.debian.org/debian",
+        )
+        .expect("steps");
         let script = render_script(&steps);
         assert!(script.starts_with("#!/bin/sh\n"));
         assert!(script.contains("[DESTRUCTIVE]"));
