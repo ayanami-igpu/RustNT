@@ -38,12 +38,18 @@ sources only when a choice needs them.
 ## What this is not
 
 - The kernel is Debian's. AyanamiOS has no kernel of its own.
-- The wizard **plans only**. It writes a reviewable shell script and never
-  partitions or installs. Running that script as root from a live system is a
-  manual step, and the installer plan has not been run on real hardware.
+- By default the wizard **plans only**: it writes a reviewable shell script.
+  With `--run` (root only) it executes the plan through `exec.rs` after you type
+  the disk's device path. The executor feeds the partition table to `sfdisk`,
+  writes `fstab` with UUIDs from `blkid`, and sets the password through
+  `chpasswd` on standard input. Its sequencing is tested with a fake runner;
+  **it has never been run on a real disk or in a VM**, so try it in a VM first.
 - The Chrome signing key is downloaded during installation; the installer does
   not verify its fingerprint offline.
-- The password is never in the plan. Set it afterwards with
+- The password is never in the plan or the script. With `--run` it goes to
+  `chpasswd` on standard input; with the script alone, set it afterwards with
   `chroot /mnt/rustnt-target passwd <user>`.
+- The base install also adds `sudo`, `locales` and `network-manager`, and writes
+  the keyboard layout to `/etc/default/keyboard`.
 - There is no graphical wizard yet; `wizard.rs` is the page state machine a GUI
   would drive.

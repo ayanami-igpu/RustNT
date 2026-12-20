@@ -116,7 +116,7 @@ impl SoftwareSelection {
     }
 }
 
-fn apt_install(description: &str, packages: &[&str]) -> Step {
+pub(crate) fn apt_install(description: &str, packages: &[&str]) -> Step {
     let mut words = vec![
         "env",
         "DEBIAN_FRONTEND=noninteractive",

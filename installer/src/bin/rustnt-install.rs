@@ -1,12 +1,15 @@
 //! Terminal setup wizard. Press Enter on every question to accept the default.
 //!
 //! This only *plans*: it writes a reviewable shell script and never partitions
-//! or installs anything. Usage: `rustnt-install [--out FILE] [--mirror URL]`.
+//! or installs anything unless `--run` is given. With `--run` (root only) it
+//! executes the plan after you type the disk's device path to confirm.
+//! Usage: `rustnt-install [--run] [--out FILE] [--mirror URL]`.
 
 use std::io::{self, BufRead, Write};
 use std::path::Path;
 use std::process::{Command, Stdio};
 
+use rustnt_installer::exec::{execute, SystemRunner};
 use rustnt_installer::hardware::{detect_firmware, list_disks, parse_gpus};
 use rustnt_installer::plan::render_script;
 use rustnt_installer::software::Kernel;
@@ -62,16 +65,72 @@ fn show_error(e: impl std::fmt::Display) {
     println!("  ! {e}\n");
 }
 
+fn is_root() -> bool {
+    Command::new("id")
+        .arg("-u")
+        .output()
+        .map(|o| String::from_utf8_lossy(&o.stdout).trim() == "0")
+        .unwrap_or(false)
+}
+
+fn run_install(w: &Wizard, steps: &[rustnt_installer::plan::Step]) {
+    if !is_root() {
+        show_error("--run needs root; run with sudo from a live system");
+        std::process::exit(1);
+    }
+    let Some(disk) = w.selected_disk() else {
+        return;
+    };
+    let typed = ask(
+        &format!(
+            "THIS ERASES {}. Type the device path to continue",
+            disk.device
+        ),
+        "no",
+    );
+    if typed != disk.device {
+        println!("Cancelled. Nothing was changed.");
+        std::process::exit(1);
+    }
+    let plan = match w.disk_plan() {
+        Ok(p) => p,
+        Err(e) => {
+            show_error(e);
+            std::process::exit(1);
+        }
+    };
+    let result = execute(
+        &plan,
+        steps,
+        &w.config.username,
+        w.password(),
+        &mut SystemRunner,
+        &mut |i, n, step| println!("[{i}/{n}] {}", step.description),
+    );
+    match result {
+        Ok(()) => println!("Installation finished. Remove the install media and reboot."),
+        Err(e) => {
+            show_error(format!("installation failed: {e}"));
+            std::process::exit(1);
+        }
+    }
+}
+
 fn main() {
     let mut out = "rustnt-install-plan.sh".to_string();
     let mut mirror = DEFAULT_MIRROR.to_string();
+    let mut run = false;
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
+        if a == "--run" {
+            run = true;
+            continue;
+        }
         match (a.as_str(), args.next()) {
             ("--out", Some(v)) => out = v,
             ("--mirror", Some(v)) => mirror = v,
             _ => {
-                eprintln!("usage: rustnt-install [--out FILE] [--mirror URL]");
+                eprintln!("usage: rustnt-install [--run] [--out FILE] [--mirror URL]");
                 std::process::exit(2);
             }
         }
@@ -154,6 +213,7 @@ fn main() {
             Page::Installing => {
                 match w.build_plan(&mirror) {
                     Ok(steps) => match std::fs::write(&out, render_script(&steps)) {
+                        Ok(()) if run => run_install(&w, &steps),
                         Ok(()) => println!(
                             "Wrote {} steps to {out}. Read it, then run it as root from a live system:\n  sudo sh {out}\nThe password is not in the script; set it afterwards with `chroot /mnt/rustnt-target passwd {}`.",
                             steps.len(),
@@ -171,7 +231,7 @@ fn main() {
                 }
             }
             Page::Done => {
-                println!("Nothing was installed by this wizard.");
+                println!("Done.");
                 return;
             }
         }

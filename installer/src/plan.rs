@@ -146,6 +146,10 @@ pub fn build_steps(
         Firmware::Bios => &["grub-pc"],
     };
     steps.extend(software::kernel_steps(software, bootloader));
+    steps.push(software::apt_install(
+        "Install base tools (sudo, locales, networking)",
+        &["sudo", "locales", "network-manager"],
+    ));
     steps.extend(software::software_steps(software));
     steps.push(step(
         "Set the host name",
@@ -176,6 +180,17 @@ pub fn build_steps(
             &format!(
                 "echo '{} UTF-8' >> /etc/locale.gen && locale-gen",
                 config.locale.trim_end_matches(".UTF-8").to_string() + ".UTF-8"
+            ),
+        ],
+    ));
+    steps.push(in_target(
+        "Set the keyboard layout",
+        &[
+            "sh",
+            "-c",
+            &format!(
+                "printf 'XKBLAYOUT=%s\\n' {} > /etc/default/keyboard",
+                shellquote::quote(&format!("\"{}\"", config.keyboard))
             ),
         ],
     ));
