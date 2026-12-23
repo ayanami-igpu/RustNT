@@ -8,15 +8,13 @@
 use std::process::ExitCode;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use rustnt_files::listing::display_size;
-use rustnt_files::{list_dir, Kind, SortKey, SortOrder};
 use rustnt_memory::{format_bytes, MemInfo};
 use rustnt_monitor::{view, Sampler, SortBy};
 use rustnt_render::canvas::Canvas;
 use rustnt_render::png;
 use rustnt_render::scene::{render_desktop, DesktopView};
 use rustnt_settings::Settings;
-use rustnt_shell::notifications::{NotificationCenter, Urgency};
+use rustnt_shell::notifications::NotificationCenter;
 use rustnt_shell::pinned::PinnedApps;
 use rustnt_terminal::{Color as TermColor, Terminal};
 use rustnt_theme::{Color, Theme, ThemeManager};
@@ -142,53 +140,12 @@ fn paint_terminal(terminal: &Terminal, canvas: &mut Canvas, area: &Rect, theme: 
     }
 }
 
-fn folder_name(dir: &str) -> String {
-    std::fs::canonicalize(dir)
-        .ok()
-        .and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned()))
-        .unwrap_or_else(|| dir.to_string())
+fn paint_files(dir: &str, canvas: &mut Canvas, area: &Rect, theme: &Theme) {
+    rustnt_render::previews::paint_files_explorer(dir, canvas, area, theme);
 }
 
-fn paint_files(dir: &str, canvas: &mut Canvas, area: &Rect, theme: &Theme) {
-    canvas.draw_text(
-        area.x + 10,
-        area.y + 10,
-        &format!("~/{}", folder_name(dir)),
-        1,
-        theme.text_muted,
-    );
-    canvas.fill_rect(
-        area.x + 8,
-        area.y + 24,
-        area.width.saturating_sub(16),
-        1,
-        theme.border,
-    );
-    let entries = list_dir(dir, false, SortKey::Name, SortOrder::Ascending).unwrap_or_default();
-    let mut y = area.y + 32;
-    for entry in entries
-        .iter()
-        .take(((area.height.saturating_sub(40)) / 22) as usize)
-    {
-        let (color, tag) = match entry.kind {
-            Kind::Directory => (theme.accent, "D"),
-            Kind::Symlink => (theme.warning, "L"),
-            _ => (theme.text_muted, "F"),
-        };
-        canvas.fill_rounded_rect(area.x + 12, y, 16, 16, 4, color);
-        canvas.draw_text_centered(area.x + 20, y + 8, tag, 1, Color::rgb(20, 22, 30));
-        canvas.draw_text(area.x + 38, y + 5, &entry.name, 1, theme.text);
-        let size = display_size(entry);
-        let w = rustnt_render::font::text_width(&size, 1) as i32;
-        canvas.draw_text(
-            area.x + area.width as i32 - 14 - w,
-            y + 5,
-            &size,
-            1,
-            theme.text_muted,
-        );
-        y += 22;
-    }
+fn paint_settings(dark: bool, canvas: &mut Canvas, area: &Rect, theme: &Theme) {
+    rustnt_render::previews::paint_macos_settings(dark, canvas, area, theme);
 }
 
 fn bar(canvas: &mut Canvas, x: i32, y: i32, w: u32, ratio: f64, color: Color, theme: &Theme) {
@@ -324,48 +281,60 @@ fn main() -> ExitCode {
     terminal.feed(b"\x1b[33mno repository configured\x1b[0m\r\n\r\n");
     terminal.feed(b"\x1b[1;32mrei@ayanami\x1b[0m:\x1b[1;34m~\x1b[0m$ \x1b[7m \x1b[0m");
 
-    // Windows.
+    // Windows. The Files window uses the Explorer-style content, the
+    // Settings window the macOS System Settings style.
     let screen = Rect::new(0, 0, options.width, options.height);
     let mut settings = Settings::with_defaults();
     let panel = rustnt_shell::taskbar::panel_layout(&settings, &screen);
     let mut wm = WindowManager::new(panel.work_area, 2);
-    let (w, h) = (options.width as i32, options.height as i32);
+    let (ww, wh) = (panel.work_area.width as i32, panel.work_area.height as i32);
+    let (wx, wy) = (panel.work_area.x, panel.work_area.y);
     let files = wm.open(
         "Files",
         "org.ayanami.files",
-        Rect::new(w / 32, h / 12, (w * 7 / 20) as u32, (h * 11 / 20) as u32),
+        Rect::new(
+            wx + 12,
+            wy + 12,
+            (ww * 11 / 26) as u32,
+            wh.saturating_sub(24) as u32,
+        ),
+    );
+    let preferences = wm.open(
+        "Settings",
+        "org.ayanami.settings",
+        Rect::new(
+            wx + ww * 12 / 26 + 6,
+            wy + 12,
+            (ww * 14 / 26 - 18) as u32,
+            (wh * 13 / 19) as u32,
+        ),
     );
     let _ = wm.open(
         "System Monitor",
         "org.ayanami.monitor",
         Rect::new(
-            w * 19 / 32,
-            h / 12,
-            (w * 11 / 32) as u32,
-            (h * 11 / 20) as u32,
+            wx + ww * 12 / 26 + 6,
+            wy + wh * 13 / 19 + 22,
+            (ww * 14 / 26 - 18) as u32,
+            (wh * 6 / 19 - 34) as u32,
         ),
     );
     let term = wm.open(
         "Terminal",
         "org.ayanami.terminal",
         Rect::new(
-            w * 3 / 16,
-            h * 3 / 10,
-            (w * 8 / 20) as u32,
-            (h * 9 / 20) as u32,
+            wx + ww * 5 / 26,
+            wy + wh * 5 / 12,
+            (ww * 9 / 26) as u32,
+            (wh * 6 / 12) as u32,
         ),
     );
-    let _ = (files, term, SnapZone::Left);
+    let _ = (files, preferences, term, SnapZone::Left);
     let _ = settings.set_from_text("dock.magnification", "true");
 
-    let mut notes = NotificationCenter::new(20);
-    notes.post(
-        "org.ayanami.updates",
-        "System is up to date",
-        "AyanamiOS 0.0 - desktop logic layer",
-        Urgency::Normal,
-        0,
-    );
+    // A Settings window now occupies the top-right corner, so the desktop
+    // shot stays clean without a notification popup over it.
+    let notes = NotificationCenter::new(20);
     let pinned = PinnedApps::from_ids([
         "org.ayanami.files",
         "org.ayanami.terminal",
@@ -374,12 +343,14 @@ fn main() -> ExitCode {
         "org.ayanami.store",
     ]);
 
+    let dark = options.theme.contains("dark");
     let paint = |window: &Window, canvas: &mut Canvas, area: &Rect, theme: &Theme| match window
         .app_id
         .as_str()
     {
         "org.ayanami.terminal" => paint_terminal(&terminal, canvas, area, theme),
         "org.ayanami.files" => paint_files(&options.dir, canvas, area, theme),
+        "org.ayanami.settings" => paint_settings(dark, canvas, area, theme),
         "org.ayanami.monitor" => {
             if let Some(data) = &monitor {
                 paint_monitor(data, canvas, area, theme);

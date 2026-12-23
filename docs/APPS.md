@@ -5,7 +5,7 @@ state; a renderer (Phase 2 follow-up) will draw them.
 
 | Crate | Path | Contents |
 |---|---|---|
-| `rustnt-files` | `apps/file-manager` | Sorted listings with natural name order, copy/move/rename that never overwrite, freedesktop-style trash with restore, bounded name search |
+| `rustnt-files` | `apps/file-manager` | Sorted listings with natural name order, copy/move/rename that never overwrite, freedesktop-style trash with restore, bounded name search; the Files window renders as a Windows Explorer-style details view (`render/src/previews.rs`) |
 | `rustnt-monitor` | `apps/system-monitor` | Sampler producing CPU, memory and per-process CPU percent (pid reuse detected), history ring buffer, sortable and filterable process view |
 | `rustnt-terminal` | `apps/terminal` | VT100/xterm-subset parser, screen grid with colors, scrollback, resize, window titles |
 

@@ -6,7 +6,7 @@ libraries. It does not yet draw anything: no compositor, no renderer.
 | Crate | Path | Contents |
 |---|---|---|
 | `rustnt-theme` | `desktop/theme` | Colors, light/dark themes, WCAG contrast validation, custom themes |
-| `rustnt-settings` | `desktop/settings` | Typed settings schema, atomic save, toggle/reset |
+| `rustnt-settings` | `desktop/settings` | Typed settings schema, atomic save, toggle/reset; the Settings window renders as a macOS System Settings-style pane (`render/src/previews.rs`) |
 | `rustnt-wm` | `desktop/window-manager` | Windows, focus, 14 snap zones, virtual desktops, overview layout |
 | `rustnt-launcher` | `desktop/launcher` | `.desktop` parsing, categories, fuzzy search over apps and files |
 | `rustnt-shell` | `desktop/shell` | Taskbar, dock magnification, start menu, notifications, quick settings, lock screen, login manager |

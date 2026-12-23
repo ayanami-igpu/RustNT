@@ -17,4 +17,5 @@ pub mod compositor;
 pub mod font;
 pub mod icons;
 pub mod png;
+pub mod previews;
 pub mod scene;

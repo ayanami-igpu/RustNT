@@ -10,11 +10,32 @@ tiles and notifications.
 ```sh
 cargo run --release -p rustnt-render --bin rustnt-desktop-preview -- \
     --theme ayanami-light --size 1280x720 --dir . --out preview.png
+
+cargo run --release -p rustnt-render --bin rustnt-settings-preview -- \
+    --theme ayanami-dark --out settings-preview.png
 ```
 
 The preview shows live data: a real folder listing (file manager engine), real
 CPU and memory figures (system monitor engine) and a colored terminal session
 through the terminal emulator core. Screenshots: `docs/screenshots/`.
+
+## Application window styles
+
+The window content painters in `render/src/previews.rs` give two applications
+their own look:
+
+- **Files** (`paint_files_explorer`) follows the Windows Explorer details
+  view: a command bar, back/forward/up toolbar, address bar with breadcrumbs,
+  a search box, a Quick access sidebar with pinned folders and a drive bar
+  under This PC, and `Name | Date modified | Type | Size` columns over a real
+  directory listing, with an item count in the status bar.
+- **Settings** (`paint_macos_settings`) follows the macOS System Settings
+  layout: a search field, a sidebar of colored section icons with the selected
+  row highlighted, and an Appearance pane with Light/Dark/Auto cards, accent
+  color swatches and switches.
+
+The styles are original interpretations of those two layouts drawn with the
+in-repo bitmap font and shapes; no vendor artwork is reproduced.
 
 ## Icons
 
