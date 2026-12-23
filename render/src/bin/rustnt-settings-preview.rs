@@ -46,10 +46,13 @@ fn main() -> ExitCode {
         return ExitCode::from(2);
     };
 
-    // One Settings window centered on the wallpaper, framed by the usual
-    // taskbar, dock and clock so the shot reads as a real desktop.
+    // One Settings window centered on the wallpaper. The macOS look: the
+    // taskbar moves to the top as a menu bar strip and the dock stays at
+    // the bottom with a few apps.
     let screen = Rect::new(0, 0, 1280, 720);
-    let settings = Settings::with_defaults();
+    let mut settings = Settings::with_defaults();
+    let _ = settings.set_from_text("taskbar.position", "top");
+    let _ = settings.set_from_text("dock.magnification", "off");
     let panel = rustnt_shell::taskbar::panel_layout(&settings, &screen);
     let mut wm = WindowManager::new(panel.work_area, 2);
     let work = panel.work_area;
@@ -60,12 +63,18 @@ fn main() -> ExitCode {
         "org.ayanami.settings",
         Rect::new(
             work.x + (work.width - width) as i32 / 2,
-            work.y + (work.height - height) as i32 / 2,
+            work.y + (work.height - height) as i32 / 3,
             width,
             height,
         ),
     );
-    let pinned = PinnedApps::from_ids(["org.ayanami.settings"]);
+    let pinned = PinnedApps::from_ids([
+        "org.ayanami.files",
+        "org.ayanami.terminal",
+        "org.ayanami.monitor",
+        "org.ayanami.settings",
+        "org.ayanami.store",
+    ]);
     let notifications = NotificationCenter::new(20);
 
     let dark = theme_name.contains("dark");

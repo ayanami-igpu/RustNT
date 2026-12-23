@@ -330,7 +330,9 @@ fn main() -> ExitCode {
         ),
     );
     let _ = (files, preferences, term, SnapZone::Left);
-    let _ = settings.set_from_text("dock.magnification", "true");
+    // Windows-style desktop: the taskbar alone carries the pinned apps,
+    // start button and clock, so no floating dock overlaps the windows.
+    let _ = settings.set_from_text("dock.enabled", "false");
 
     // A Settings window now occupies the top-right corner, so the desktop
     // shot stays clean without a notification popup over it.
