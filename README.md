@@ -48,7 +48,10 @@ See [docs/NTCOMPAT.md](docs/NTCOMPAT.md).
 
 The compositor input/display bridge, the app store and a bootable image are not done yet; the render crate now has a real compositing layer (`render/src/compositor.rs`) that blends per-window buffers with opacity, z-order and damage regions. `docs/RENDERING.md` explains the software renderer and shows how to produce a desktop screenshot.
 
-![AyanamiOS desktop preview (dark)](docs/screenshots/desktop-dark.png) See [docs/ROADMAP.md](docs/ROADMAP.md).
+| Desktop (dark, Explorer-style Files + macOS-style Settings) | ![AyanamiOS desktop preview (dark)](docs/screenshots/desktop-dark.png?v=2) |
+| Settings (macOS System Settings pane, dark) | ![AyanamiOS settings preview (dark)](docs/screenshots/settings-dark.png?v=2) |
+
+See [docs/ROADMAP.md](docs/ROADMAP.md), [docs/DESKTOP.md](docs/DESKTOP.md) and [docs/RENDERING.md](docs/RENDERING.md) for the desktop architecture, and [docs/screenshots/](docs/screenshots) for the full gallery (light variants and installer pages included).
 
 ## Placeholders
 
