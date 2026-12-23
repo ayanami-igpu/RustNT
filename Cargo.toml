@@ -10,6 +10,7 @@ members = [
     "core/system",
     "core/testutil",
     "core/cli",
+    "nt",
     "package-manager",
     "desktop/theme",
     "desktop/settings",
@@ -51,6 +52,7 @@ rustnt-terminal = { path = "apps/terminal" }
 rustnt-compat = { path = "compat" }
 rustnt-render = { path = "render" }
 rustnt-shell = { path = "desktop/shell" }
+rustnt-nt = { path = "nt" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

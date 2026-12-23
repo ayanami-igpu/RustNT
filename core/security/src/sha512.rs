@@ -96,7 +96,7 @@ const H0: [u64; 8] = [
 
 fn compress(state: &mut [u64; 8], block: &[u8]) {
     let mut w = [0u64; 80];
-    for (i, chunk) in block.chunks_exact(8).enumerate() {
+    for (i, chunk) in block.as_chunks::<8>().0.iter().enumerate() {
         w[i] = u64::from_be_bytes([
             chunk[0], chunk[1], chunk[2], chunk[3], chunk[4], chunk[5], chunk[6], chunk[7],
         ]);
@@ -138,11 +138,10 @@ fn compress(state: &mut [u64; 8], block: &[u8]) {
 /// Computes the SHA-512 digest of `data`.
 pub fn sha512(data: &[u8]) -> [u8; 64] {
     let mut state = H0;
-    let mut blocks = data.chunks_exact(128);
-    for block in &mut blocks {
+    let (blocks, rest) = data.as_chunks::<128>();
+    for block in blocks {
         compress(&mut state, block);
     }
-    let rest = blocks.remainder();
     let mut tail = rest.to_vec();
     tail.push(0x80);
     while tail.len() % 128 != 112 {
@@ -150,7 +149,7 @@ pub fn sha512(data: &[u8]) -> [u8; 64] {
     }
     let bit_len = (data.len() as u128) * 8;
     tail.extend_from_slice(&bit_len.to_be_bytes());
-    for block in tail.chunks_exact(128) {
+    for block in tail.as_chunks::<128>().0 {
         compress(&mut state, block);
     }
     let mut out = [0u8; 64];

@@ -1,6 +1,8 @@
 # Base tools for the live image. Desktop packages are added when the
 # compositor and UI toolkit are decided (see docs/ROADMAP.md).
 live-boot
+rustc
+cargo
 live-config
 systemd-sysv
 linux-image-amd64

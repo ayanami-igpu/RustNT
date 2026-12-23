@@ -13,6 +13,7 @@
 //! - [`scene`]: the desktop scene
 
 pub mod canvas;
+pub mod compositor;
 pub mod font;
 pub mod icons;
 pub mod png;

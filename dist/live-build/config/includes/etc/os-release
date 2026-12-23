@@ -1,0 +1,7 @@
+NAME="AyanamiOS"
+VERSION="0.0 (RustNT)"
+ID=ayanami-os
+ID_LIKE=debian
+PRETTY_NAME="AyanamiOS 0.0"
+HOME_URL="https://github.com/ayanami-igpu"
+SUPPORT_URL="https://github.com/ayanami-igpu"

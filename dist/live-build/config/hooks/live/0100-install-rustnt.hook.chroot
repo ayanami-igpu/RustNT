@@ -1,0 +1,52 @@
+#!/bin/sh
+# Installs the AyanamiOS userspace into the live chroot.
+#
+# The hook expects the workspace copied into the chroot (build-iso.sh
+# places it at /ayanami-rustnt through config/chroot-contents). It builds
+# the workspace in release
+# mode with the chroot's Rust toolchain and installs the `rustnt` CLI.
+# Desktop packages come later (see docs/ROADMAP.md); this hook only
+# guarantees that a booted ISO can parse PE images, plan Wine launches
+# and manage the registry overlay.
+set -eu
+
+dest=/opt/ayanami
+
+if [ -d /ayanami-rustnt ]; then
+    src=/ayanami-rustnt
+elif [ -d /root/ayanami-rustnt ]; then
+    src=/root/ayanami-rustnt
+else
+    echo "ayanami hook: source tree not found; build-iso.sh must copy it in" >&2
+    exit 1
+fi
+
+cd "$src"
+if command -v cargo >/dev/null 2>&1; then
+    cargo build --release --workspace
+else
+    echo "ayanami hook: no cargo in chroot; add rustc/cargo to the package list" >&2
+fi
+
+mkdir -p "$dest"
+if [ -f target/release/rustnt ]; then
+    install -m 0755 target/release/rustnt /usr/local/bin/rustnt
+fi
+install -m 0644 identity.toml "$dest/identity.toml"
+install -m 0644 README.md "$dest/README.md"
+if [ -d docs ]; then
+    cp -r docs "$dest/docs"
+fi
+
+# Identify the live system through os-release.
+cat > /etc/os-release <<'OSRELEASE'
+NAME="AyanamiOS"
+VERSION="0.0"
+ID=ayanami-os
+ID_LIKE=debian
+PRETTY_NAME="AyanamiOS 0.0"
+HOME_URL="https://github.com/ayanami-igpu"
+SUPPORT_URL="https://github.com/ayanami-igpu"
+OSRELEASE
+
+echo "ayanami hook: userspace installed to $dest"

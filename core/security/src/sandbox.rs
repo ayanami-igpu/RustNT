@@ -95,6 +95,59 @@ impl SandboxProfile {
     /// Renders bubblewrap arguments (without the program to run).
     ///
     /// Missing host paths are tolerated through the `-try` bind variants.
+    /// Audits the profile against the rules an NT compatibility process
+    /// must never break.
+    ///
+    /// **Original method (AyanamiOS hardening policy):**
+    /// - the file-system root must never be writable,
+    /// - writable binds must stay below an allowed data root,
+    /// - read-only binds must never expose credential stores
+    ///   (`/root`, `~/.ssh`, `~/.gnupg`, `~/.config/rustnt/keyring`).
+    ///
+    /// The NT execution planner runs this audit before launching anything.
+    pub fn audit_for_nt_process(&self, allowed_data_root: &Path) -> Result<(), SecurityError> {
+        for rule in &self.rules {
+            let path_text = validate_path(&rule.path)?;
+            if rule.mode == AccessMode::ReadWrite {
+                if path_text == "/" {
+                    return Err(SecurityError::InvalidPath(
+                        "writable bind of the file-system root".to_owned(),
+                    ));
+                }
+                if !rule.path.starts_with(allowed_data_root) {
+                    return Err(SecurityError::InvalidPath(format!(
+                        "writable bind '{}' escapes the allowed data root '{}'",
+                        path_text,
+                        allowed_data_root.display()
+                    )));
+                }
+            }
+            let lowered = path_text.to_ascii_lowercase();
+            let exposes_credentials = ["/root", "/.ssh", "/.gnupg", "/keyring"]
+                .iter()
+                .any(|marker| lowered.contains(marker));
+            if exposes_credentials {
+                return Err(SecurityError::InvalidPath(format!(
+                    "bind '{path_text}' would expose credential stores"
+                )));
+            }
+        }
+        Ok(())
+    }
+
+    /// Builds the profile the NT compatibility layer runs Windows
+    /// programs under: the Wine prefix data root is read-write, the
+    /// system is read-only, the network stays off unless granted.
+    pub fn for_nt_process(prefix_root: &Path, granted_network: bool) -> Self {
+        let mut profile = Self::minimal();
+        profile.rules.push(PathRule {
+            path: prefix_root.to_path_buf(),
+            mode: AccessMode::ReadWrite,
+        });
+        profile.allow_network = granted_network;
+        profile
+    }
+
     pub fn to_bubblewrap_args(&self) -> Result<Vec<String>, SecurityError> {
         let mut args: Vec<String> = vec!["--unshare-all".into()];
         if self.allow_network {
@@ -141,6 +194,48 @@ fn validate_path(path: &Path) -> Result<&str, SecurityError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn nt_audit_rejects_writable_root_and_escaping_binds() {
+        let mut profile = SandboxProfile::for_nt_process(Path::new("/data/prefix"), false);
+        profile
+            .audit_for_nt_process(Path::new("/data/prefix"))
+            .expect("clean profile passes");
+        profile.rules.push(PathRule {
+            path: PathBuf::from("/"),
+            mode: AccessMode::ReadWrite,
+        });
+        assert!(profile
+            .audit_for_nt_process(Path::new("/data/prefix"))
+            .is_err());
+        let mut escape = SandboxProfile::for_nt_process(Path::new("/data/prefix"), false);
+        escape.rules.push(PathRule {
+            path: PathBuf::from("/etc"),
+            mode: AccessMode::ReadWrite,
+        });
+        assert!(escape
+            .audit_for_nt_process(Path::new("/data/prefix"))
+            .is_err());
+        let mut creds = SandboxProfile::for_nt_process(Path::new("/data/prefix"), false);
+        creds.rules.push(PathRule {
+            path: PathBuf::from("/home/u/.ssh"),
+            mode: AccessMode::ReadOnly,
+        });
+        assert!(creds
+            .audit_for_nt_process(Path::new("/data/prefix"))
+            .is_err());
+    }
+
+    #[test]
+    fn nt_process_profile_maps_the_prefix_writable() {
+        let profile = SandboxProfile::for_nt_process(Path::new("/data/prefix"), true);
+        let args = profile.to_bubblewrap_args().expect("renders");
+        assert!(profile.allow_network);
+        let bind = args
+            .windows(3)
+            .any(|w| w[0] == "--bind-try" && w[1] == "/data/prefix");
+        assert!(bind);
+    }
 
     fn contains_sequence(args: &[String], sequence: &[&str]) -> bool {
         args.windows(sequence.len()).any(|window| {

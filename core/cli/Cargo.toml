@@ -21,6 +21,8 @@ rustnt-security.workspace = true
 rustnt-services.workspace = true
 rustnt-system.workspace = true
 rustnt-pkg.workspace = true
+rustnt-nt.workspace = true
+rustnt-compat.workspace = true
 
 [dev-dependencies]
 rustnt-testutil.workspace = true

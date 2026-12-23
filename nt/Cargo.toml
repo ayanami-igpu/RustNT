@@ -1,0 +1,16 @@
+[package]
+name = "rustnt-nt"
+description = "NT compatibility core for RustNT: PE loader, NTSTATUS, object manager, process model, registry engine and hybrid execution planning"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rustnt-compat.workspace = true
+rustnt-security.workspace = true
+
+[dev-dependencies]
+rustnt-testutil.workspace = true
+
+[lints]
+workspace = true

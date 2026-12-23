@@ -30,6 +30,8 @@ Commands:
   pkg resolve <INDEX> <ARCH> <DEP>...
                                     Resolve dependencies, e.g. \"notes\" or \"lib >=1.0.0\"
   pkg verify <FILE> <SHA256>        Verify a file against a SHA-256 digest
+  nt info <EXE>                     Analyse a Windows executable (machine, subsystem, imports)
+  nt plan <EXE> [ARG]...            Build a sandboxed execution plan for a Windows executable
   help                              Show this text";
 
 /// Why a command failed.
@@ -91,8 +93,142 @@ where
             pkg_resolve(out, index, architecture, requests)
         }
         ["pkg", "verify", file, digest] => pkg_verify(out, file, digest),
+        ["nt", "info", exe] => nt_info(out, exe),
+        ["nt", "plan", exe, args @ ..] => nt_plan(out, exe, args),
         [command, ..] => Err(usage(format!("unknown or incomplete command '{command}'"))),
     }
+}
+
+/// Reads a full executable file (PE parsing needs the complete image).
+fn read_binary(path: &str) -> Result<Vec<u8>, CliError> {
+    fs::read(path).map_err(|error| failure(format!("cannot read {path}: {error}")))
+}
+
+fn nt_info(out: &mut dyn Write, exe: &str) -> Result<(), CliError> {
+    let data = read_binary(exe)?;
+    let image = rustnt_nt::pe::PeImage::parse(&data)
+        .map_err(|error| failure(format!("cannot parse {exe}: {error}")))?;
+    let libraries = image
+        .parse_imports()
+        .unwrap_or_default()
+        .into_iter()
+        .map(|descriptor| descriptor.name)
+        .collect::<Vec<_>>();
+    let symbol_count = image
+        .parse_imports()
+        .unwrap_or_default()
+        .iter()
+        .map(|descriptor| descriptor.symbols.len())
+        .sum::<usize>();
+    writeln!(out, "Image:            {exe}")?;
+    writeln!(out, "Machine:          {:?}", image.file_header.machine)?;
+    writeln!(
+        out,
+        "Subsystem:        {:?}",
+        image.optional_header.subsystem
+    )?;
+    writeln!(
+        out,
+        "Format:           {}",
+        if image.optional_header.is_pe32_plus {
+            "PE32+"
+        } else {
+            "PE32"
+        }
+    )?;
+    writeln!(out, "DLL:              {}", image.file_header.is_dll())?;
+    writeln!(
+        out,
+        "Entry point RVA:  {:#x}",
+        image.optional_header.address_of_entry_point
+    )?;
+    writeln!(
+        out,
+        "Image base:       {:#x}",
+        image.optional_header.image_base
+    )?;
+    writeln!(
+        out,
+        "Size of image:    {:#x}",
+        image.optional_header.size_of_image
+    )?;
+    writeln!(
+        out,
+        "Checksum:         {}",
+        if image.checksum_matches() {
+            "ok"
+        } else {
+            "MISMATCH"
+        }
+    )?;
+    writeln!(
+        out,
+        "Native capable:   {}",
+        rustnt_nt::loader::machine_supported_natively(image.file_header.machine)
+            && !libraries.is_empty()
+    )?;
+    writeln!(
+        out,
+        "Imported DLLs:    {}",
+        if libraries.is_empty() {
+            "(none)".to_owned()
+        } else {
+            libraries.join(", ")
+        }
+    )?;
+    writeln!(out, "Imported symbols: {symbol_count}")?;
+    Ok(())
+}
+
+fn nt_plan(out: &mut dyn Write, exe: &str, args: &[&str]) -> Result<(), CliError> {
+    let data = read_binary(exe)?;
+    let image = rustnt_nt::pe::PeImage::parse(&data)
+        .map_err(|error| failure(format!("cannot parse {exe}: {error}")))?;
+    // Plan against the current directory as the prefix root and the
+    // image itself as C:\<name>.
+    let prefix_root =
+        std::env::current_dir().map_err(|error| failure(format!("cannot resolve cwd: {error}")))?;
+    let mut planner = rustnt_nt::exec::ExecPlanner::new(&prefix_root, &prefix_root.join("system"));
+    // Discover a Wine binary so plans can fall back to the Wine backend.
+    let dirs = rustnt_compat::runner::path_dirs();
+    let wine =
+        rustnt_compat::runner::find_wine(&dirs).unwrap_or_else(|| std::path::PathBuf::from("wine"));
+    planner.with_wine(wine);
+    let file_name = std::path::Path::new(exe)
+        .file_name()
+        .and_then(|name| name.to_str())
+        .unwrap_or("app.exe")
+        .to_owned();
+    let nt_path = format!(r"\??\C:\{file_name}");
+    let arguments: Vec<String> = args.iter().map(|arg| (*arg).to_owned()).collect();
+    let plan = planner
+        .plan(
+            &image,
+            &nt_path,
+            arguments,
+            &rustnt_nt::loader::EmptyProvider,
+        )
+        .map_err(|error| failure(format!("cannot plan {exe}: {error}")))?;
+    writeln!(out, "Image:       {exe}")?;
+    writeln!(out, "NT path:     {}", plan.nt_path)?;
+    writeln!(out, "Linux path:  {}", plan.linux_path.display())?;
+    writeln!(out, "Backend:     {}", plan.backend.name())?;
+    writeln!(out, "Machine:     {:?}", plan.analysis.machine)?;
+    writeln!(
+        out,
+        "Sandbox:     {} rules, network {}",
+        plan.sandbox.rules.len(),
+        if plan.sandbox.allow_network {
+            "allowed"
+        } else {
+            "blocked"
+        }
+    )?;
+    writeln!(out, "Command:     {}", plan.argv.join(" "))?;
+    for (key, value) in &plan.environment {
+        writeln!(out, "Env:         {key}={value}")?;
+    }
+    Ok(())
 }
 
 fn read_file(path: &str) -> Result<String, CliError> {

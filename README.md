@@ -35,11 +35,18 @@ Phases 1 to 7 exist as tested logic libraries. Nothing in this repository boots 
 | `rustnt-monitor` | `apps/system-monitor` | CPU, memory and process sampling |
 | `rustnt-terminal` | `apps/terminal` | VT parser and screen buffer |
 | `rustnt-compat` | `compat` | Wine/Proton planning, prefixes, compatibility DB, Termux setup |
+| `rustnt-nt` | `nt` | NT compatibility core: PE loader, NTSTATUS, object manager, process model, registry engine, hybrid execution planner ([docs/NTCOMPAT.md](docs/NTCOMPAT.md)) |
 | `rustnt-bench` | `perf` | Benchmark harness with baseline comparison |
 | `rustnt-render` | `render` | Software renderer and PNG desktop preview |
 | `rustnt-installer` | `installer` | Disk layout, system settings and install plans (no disk access) |
 
-The compositor (input, display output), the app store and a bootable image are not done yet. `docs/RENDERING.md` explains the software renderer and shows how to produce a desktop screenshot.
+Windows `.exe` support is staged: `rustnt nt info` analyses a PE image
+(machine, subsystem, imports, checksum) and `rustnt nt plan` picks a
+backend — the built-in Rust loader path when the environment can serve
+the imports, Wine otherwise — and wraps the launch in an audited sandbox.
+See [docs/NTCOMPAT.md](docs/NTCOMPAT.md).
+
+The compositor input/display bridge, the app store and a bootable image are not done yet; the render crate now has a real compositing layer (`render/src/compositor.rs`) that blends per-window buffers with opacity, z-order and damage regions. `docs/RENDERING.md` explains the software renderer and shows how to produce a desktop screenshot.
 
 ![AyanamiOS desktop preview (dark)](docs/screenshots/desktop-dark.png) See [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -55,6 +62,8 @@ automatically. The repository root is the directory containing this file.
 cargo build --workspace
 cargo test --workspace
 cargo run -p rustnt-cli -- identity
+cargo run -p rustnt-cli -- nt info game.exe
+cargo run -p rustnt-cli -- nt plan game.exe -fullscreen
 ```
 
 These crates have no external dependencies, so they build offline.
@@ -71,6 +80,7 @@ These crates have no external dependencies, so they build offline.
 - [Architecture](docs/ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Windows and Android compatibility](docs/COMPATIBILITY.md)
+- [NT compatibility core](docs/NTCOMPAT.md)
 - [Development guide](docs/DEVELOPMENT.md)
 
 ## Installer
